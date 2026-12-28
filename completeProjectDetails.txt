@@ -1,0 +1,10 @@
+Frontend
+#Pages
+1.Login Page
+2.Register Page 
+3.Home Page
+4.About Page
+5.Contact Page
+6.Citizen Page : Dashboard page,submit complaint,complaint history 
+7.Officer Page
+8.Admin Page
