@@ -1,7 +1,7 @@
 import { io } from "socket.io-client";
 
 // Connect to backend WebSocket TCP socket
-const SOCKET_URL = "http://localhost:5000";
+const SOCKET_URL = "https://ai-powered-grievance-management.onrender.com";
 
 export const socket = io(SOCKET_URL, {
   autoConnect: true,

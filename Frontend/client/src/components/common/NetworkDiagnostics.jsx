@@ -56,7 +56,7 @@ const NetworkDiagnostics = () => {
 
   const fetchNetworkTelemetry = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/network/health");
+      const res = await fetch("https://ai-powered-grievance-management.onrender.com/api/network/health");
       const data = await res.json();
       if (data.success) {
         setNetworkHealth(data.networkMetrics);

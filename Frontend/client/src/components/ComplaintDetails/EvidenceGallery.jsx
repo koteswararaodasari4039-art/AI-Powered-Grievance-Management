@@ -32,14 +32,14 @@ const EvidenceGallery = ({ complaint }) => {
               className="border rounded-2xl overflow-hidden hover:shadow-lg transition"
             >
               <img
-                src={`http://localhost:5000/${img}`}
+                src={`https://ai-powered-grievance-management.onrender.com/${img}`}
                 alt={`Evidence ${index + 1}`}
                 className="h-56 w-full object-cover"
               />
 
               <div className="p-4 flex justify-between">
                 <a
-                  href={`http://localhost:5000/${img}`}
+                  href={`https://ai-powered-grievance-management.onrender.com/${img}`}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-2 text-blue-600"
@@ -49,7 +49,7 @@ const EvidenceGallery = ({ complaint }) => {
                 </a>
 
                 <a
-                  href={`http://localhost:5000/${img}`}
+                  href={`https://ai-powered-grievance-management.onrender.com/${img}`}
                   download
                   className="flex items-center gap-2 text-green-600"
                 >
@@ -84,7 +84,7 @@ const EvidenceGallery = ({ complaint }) => {
               className="w-full rounded-xl border"
             >
               <source
-                src={`http://localhost:5000/${video}`}
+                src={`https://ai-powered-grievance-management.onrender.com/${video}`}
               />
             </video>
           ))}

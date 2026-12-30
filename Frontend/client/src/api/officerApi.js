@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api/officer",
+  baseURL: "https://ai-powered-grievance-management.onrender.com/api/officer",
 });
 
 API.interceptors.request.use((req) => {

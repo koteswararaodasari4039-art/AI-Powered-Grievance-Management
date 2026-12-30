@@ -248,7 +248,7 @@ const AdminComplaintDetails = () => {
                     className="group block overflow-hidden rounded-xl border"
                   >
                     <img
-                      src={`http://localhost:5000/${img}`}
+                      src={`https://ai-powered-grievance-management.onrender.com/${img}`}
                       alt="Complaint Evidence"
                       className="h-36 w-full object-cover group-hover:scale-105 transition"
                     />

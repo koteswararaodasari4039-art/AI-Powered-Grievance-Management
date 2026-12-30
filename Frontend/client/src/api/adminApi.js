@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api/admin",
+  baseURL: "https://ai-powered-grievance-management.onrender.com/api/admin",
 });
 
 // Attach JWT Token
