@@ -1,6 +1,6 @@
 import express from "express";
 import upload from "../middleware/uploadMiddleware.js";
-import { protect,authorize } from "../middleware/authMiddleware.js";
+import { protect,authorize } from "../middleware/authmiddleware.js";
 import { 
   submitComplaint,
   getMyComplaints, 

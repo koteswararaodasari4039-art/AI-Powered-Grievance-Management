@@ -12,7 +12,7 @@ import {
 import {
   protect,
   authorize,
-} from "../middleware/authMiddleware.js";
+} from "../middleware/authmiddleware.js";
 
 const router = express.Router();
 
