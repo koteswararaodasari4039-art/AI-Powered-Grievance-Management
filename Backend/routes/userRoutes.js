@@ -11,7 +11,7 @@ import {
     uploadProfileImage,
 } from "../controllers/userController.js";
 
-import { protect } from "../middleware/authMiddleware.js";
+import { protect } from "../middleware/authmiddleware.js";
 import upload from "../middleware/uploadMiddleware.js";
 
 
