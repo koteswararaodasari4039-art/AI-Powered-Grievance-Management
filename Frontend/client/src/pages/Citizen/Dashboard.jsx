@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 import WelcomeBanner from "../../components/Dashboard/WelcomeBanner";
@@ -30,94 +31,105 @@ const Dashboard = () => {
     try {
       const { data } = await getMyComplaints();
 
-      const complaints = data.complaints || [];
+      const complaintList = data.complaints || [];
 
-      setComplaints(complaints);
+      setComplaints(complaintList);
 
       setStats({
-        total: complaints.length,
-        pending: complaints.filter(
+        total: complaintList.length,
+        pending: complaintList.filter(
           (c) => c.status === "Pending"
         ).length,
-
-        inProgress: complaints.filter(
+        inProgress: complaintList.filter(
           (c) => c.status === "In Progress"
         ).length,
-
-        resolved: complaints.filter(
+        resolved: complaintList.filter(
           (c) => c.status === "Resolved"
         ).length,
       });
-
     } catch (error) {
-      console.log(error);
+      console.error("Failed to fetch complaints:", error);
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 p-6 lg:p-8">
+    <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-slate-100">
 
-      <WelcomeBanner />
+      <div className="w-full max-w-7xl mx-auto min-w-0 px-3 py-4 sm:px-5 sm:py-6 lg:px-8 lg:py-8">
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mt-8">
+        {/* Welcome Section */}
+        <section className="w-full min-w-0">
+          <WelcomeBanner />
+        </section>
 
-        <StatCard
-          title="Total Complaints"
-          value={stats.total}
-          color="border-blue-600"
-        />
+        {/* Statistics */}
+        <section className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-5 lg:gap-6 mt-5 sm:mt-8">
 
-        <StatCard
-          title="Pending"
-          value={stats.pending}
-          color="border-red-500"
-        />
+          <StatCard
+            title="Total Complaints"
+            value={stats.total}
+            color="border-blue-600"
+          />
 
-        <StatCard
-          title="In Progress"
-          value={stats.inProgress}
-          color="border-yellow-500"
-        />
+          <StatCard
+            title="Pending"
+            value={stats.pending}
+            color="border-red-500"
+          />
 
-        <StatCard
-          title="Resolved"
-          value={stats.resolved}
-          color="border-green-600"
-        />
+          <StatCard
+            title="In Progress"
+            value={stats.inProgress}
+            color="border-yellow-500"
+          />
+
+          <StatCard
+            title="Resolved"
+            value={stats.resolved}
+            color="border-green-600"
+          />
+
+        </section>
+
+        {/* Quick Actions */}
+        <section className="mt-6 sm:mt-10 min-w-0">
+          <QuickActions />
+        </section>
+
+        {/* Latest Complaint and AI Insights */}
+        <section className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6 mt-6 sm:mt-10 min-w-0">
+
+          <div className="min-w-0 xl:col-span-2">
+            <LatestComplaint complaint={complaints[0]} />
+          </div>
+
+          <div className="min-w-0">
+            <AISmartInsights complaints={complaints} />
+          </div>
+
+        </section>
+
+        {/* Recent Complaints and Notifications */}
+        <section className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6 mt-6 sm:mt-10 min-w-0">
+
+          <div className="min-w-0 xl:col-span-2">
+            <RecentComplaints complaints={complaints} />
+          </div>
+
+          <div className="min-w-0 space-y-4 sm:space-y-6">
+            <NotificationPanel complaints={complaints} />
+            <HelpfulTips />
+          </div>
+
+        </section>
+
+        {/* Complaint Timeline */}
+        <section className="mt-6 sm:mt-10 min-w-0">
+          <ComplaintTimeline complaints={complaints} />
+        </section>
 
       </div>
-
-      <div className="mt-10">
-        <QuickActions />
-      </div>
-
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 mt-10">
-
-        <div className="xl:col-span-2">
-          <LatestComplaint complaint={complaints[0]} />
-        </div>
-
-        <AISmartInsights complaints={complaints}  />
-
-      </div>
-
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 mt-10">
-
-        <div className="xl:col-span-2">
-          <RecentComplaints complaints={complaints} />
-        </div>
-
-        <div className="space-y-6">
-          <NotificationPanel complaints={complaints} />
-          <HelpfulTips />
-        </div>
-      </div>
-
-      <div className="mt-10">
-        <ComplaintTimeline complaints={complaints} />
-      </div>
-
-    </div>
+    </main>
   );
 };
 

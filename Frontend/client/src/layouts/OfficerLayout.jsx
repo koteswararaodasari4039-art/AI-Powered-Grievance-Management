@@ -3,13 +3,13 @@ import OfficerSidebar from "../components/Sidebar/OfficerSidebar";
 
 const OfficerLayout = () => {
   return (
-    <div className="flex min-h-screen bg-slate-100">
-      {/* Sidebar */}
+    <div className="flex min-h-screen w-full bg-slate-100 overflow-hidden">
       <OfficerSidebar />
 
-      {/* Main Content */}
-      <main className="flex-1 p-6 overflow-y-auto">
-        <Outlet />
+      <main className="flex-1 min-w-0 min-h-screen overflow-y-auto pt-16 md:pt-0">
+        <div className="w-full min-w-0 p-3 sm:p-5 lg:p-8">
+          <Outlet />
+        </div>
       </main>
     </div>
   );
